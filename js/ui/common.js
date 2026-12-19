@@ -1,0 +1,10 @@
+import { ELEMENTS } from '../core/elements.js';
+export const $ = (s, r = document) => r.querySelector(s);
+const F = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+export const fmtT = t => F.format(new Date(t));
+export const hm = t => fmtT(t).slice(-5);
+export const elementChips = (el, a) => { el.innerHTML = Object.values(ELEMENTS).map(e => `<button data-k="${e.key}" class="${e.key === a ? 'on' : ''}">${e.label}</button>`).join(''); };
+export const markRange = (el, h) => [...el.children].forEach(b => b.classList.toggle('on', +b.dataset.h === h));
+export const stationOptions = list => list.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+export const demoTag = d => d ? '<span class="badge demo">DEMO</span>' : '<span class="badge live">LIVE</span>';
+export const toLocalInput = t => new Date(t - new Date(t).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
