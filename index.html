@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0f">
+<title>SNOWCAST LIVE</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header>
+  <div class="brand">SNOWCAST<b>LIVE</b></div>
+  <span id="srcBadge" class="badge demo">DEMO DATA</span>
+  <div id="clock"></div>
+</header>
+<main>
+  <section id="v-map" class="view active">
+    <div id="map"></div>
+    <div class="overlay top">
+      <div id="elChips" class="chips"></div>
+      <div id="mapUnit"></div><button id="mapFit" class="mapbtn" title="島しょ部を含む全地点を表示">全域</button><button id="mapLegendBtn" class="mapbtn">凡例</button>
+      <div id="mapObs"></div>
+      <div id="updBar"><span id="updState"></span><span id="updNext"></span><select id="updInt" aria-label="更新間隔"></select><button id="updPause" class="mapbtn">一時停止</button></div>
+      <div id="mapLegend" hidden></div>
+    </div>
+    <div id="panel" data-mode="normal">
+      <button id="pHandle" class="handle" aria-label="パネル開閉"><span></span></button>
+      <div class="p-head">
+        <div><div id="pName"></div><div id="pMeta"></div></div>
+        <div class="p-act"><span id="pBadge"></span><button id="pMode" class="btn">詳細</button></div>
+      </div>
+      <div class="p-body">
+        <div id="pGrid" class="grid"></div>
+        <div class="p-detail">
+          <div id="pRange" class="seg"><button data-h="6">6h</button><button data-h="12">12h</button><button data-h="24">24h</button><button data-h="48">48h</button></div>
+          <div id="pChartTitle" class="ttl"></div>
+          <canvas id="pChart" class="chart"></canvas>
+          <div id="pChartNote" class="note"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-timeline" class="view">
+    <h2>TIMELINE</h2>
+    <div class="row"><select id="tlStation"></select>
+      <div id="tlRange" class="seg"><button data-h="6">6h</button><button data-h="12">12h</button><button data-h="24">24h</button><button data-h="48">48h</button></div></div>
+    <div id="tlChips" class="chips"></div>
+    <div class="card"><canvas id="tlChart" class="chart tall"></canvas>
+      <input id="tlSlider" type="range" min="0" max="0" value="0"><div id="tlRead" class="read"></div><div id="tlNote" class="note"></div></div>
+    <div class="card"><div class="ttl">推移（1時間ごと）</div><div id="tlTable" class="tbl"></div></div>
+  </section>
+
+  <section id="v-forecast" class="view">
+    <h2>FORECAST</h2>
+    <div class="row"><select id="fcStation"></select></div>
+    <div id="fcCards" class="cards3"></div>
+    <div class="card"><div class="ttl">予想降雪量の比較</div><div id="fcBars"></div></div>
+    <div class="card"><div class="ttl">独自予測を入力</div>
+      <div class="form">
+        <label>予想降雪量 (cm)<input id="ufSnow" type="number" min="0" step="1" inputmode="decimal"></label>
+        <label>降雪開始時刻<input id="ufOnset" type="datetime-local"></label>
+        <label>メモ<input id="ufNote" type="text" maxlength="80"></label>
+        <div class="row"><button id="ufSave" class="btn pri">保存</button><button id="ufClear" class="btn">削除</button></div>
+      </div></div>
+    <div class="card"><div class="ttl">主要地点の比較</div><div id="fcTable" class="tbl"></div></div>
+  </section>
+
+  <section id="v-radar" class="view noscroll">
+    <div id="radarMap"></div>
+    <div class="overlay top"><div id="rdLayer" class="seg"><button data-l="cloud" class="on">雨雲</button><button data-l="phase">雨雪</button></div><span id="rdBadge"></span></div>
+    <div class="overlay bottomctl"><div id="rdRead"></div><input id="rdSlider" type="range" min="0" max="0" value="0"><div id="rdLegend"></div></div>
+  </section>
+
+  <section id="v-event" class="view">
+    <h2>EVENT</h2>
+    <div id="evStatus" class="card"></div>
+    <div id="evForm" class="card"><div class="ttl">降雪イベントを宣言</div>
+      <div class="form">
+        <label>イベント名<input id="evName" type="text" maxlength="40"></label>
+        <label>メモ<input id="evNote" type="text" maxlength="80"></label>
+        <label id="evIntRow">記録間隔（長いほど保存量が減ります）<select id="evInt"></select></label>
+        <button id="evDeclare" class="btn pri">イベント宣言（記録開始）</button><div id="evMsg" class="note"></div>
+      </div></div>
+    <div class="card"><div class="ttl">履歴</div><div id="evHistory" class="tbl"></div></div>
+  </section>
+</main>
+<nav id="nav">
+  <button data-view="map" class="on"><i>◎</i>LIVE MAP</button>
+  <button data-view="timeline"><i>≡</i>TIMELINE</button>
+  <button data-view="forecast"><i>△</i>FORECAST</button>
+  <button data-view="radar"><i>◌</i>RADAR</button>
+  <button data-view="event"><i>!</i>EVENT</button>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script type="module" src="js/main.js"></script>
+</body></html>
