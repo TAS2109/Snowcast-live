@@ -1,0 +1,18 @@
+# 降雪イベント記録 Cron Worker。デプロイ: cd recorder && npx wrangler deploy
+name = "snowcast-recorder"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+# 気象庁の10分値の公開を待つため、毎時 03,13,23,33,43,53 分(UTC。時刻は毎時なので日本時間でも同じ分)に実行（1日144回。無料枠の Cron は5本まで）。範囲/ステップ表記は公式ドキュメントに例が無いため列挙で指定
+crons = ["3,13,23,33,43,53 * * * *"]
+
+[vars]
+RECORD_TARGET = "all"   # all=全地点 / monitored=重点監視地点のみ（CPU時間・書込み量を減らしたい場合）
+
+[[d1_databases]]
+binding = "DB"
+database_name = "snowcast-events"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"   # wrangler d1 create snowcast-events で得たID
+migrations_dir = "../migrations"
